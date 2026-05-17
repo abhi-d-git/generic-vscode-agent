@@ -1,0 +1,4 @@
+# Local Copilot custom agent assets
+.github/agents/*.local.agent.md
+.env.review
+.env.fix

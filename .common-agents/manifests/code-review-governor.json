@@ -1,0 +1,29 @@
+{
+  "id": "code-review-governor",
+  "name": "Code Review Governor",
+  "version": "1.0.0",
+  "description": "Read-only PR and branch-diff review agent with structured severity report.",
+  "entryAgentFile": ".common-agents/agents/code-review-governor/agent/code-review-governor.agent.md",
+  "mergeFiles": [
+    ".common-agents/agents/code-review-governor/config/review-config.md",
+    ".common-agents/agents/code-review-governor/config/env-mapping.md",
+    ".common-agents/agents/code-review-governor/config/context-sources.md",
+    ".common-agents/agents/code-review-governor/config/checklist.md",
+    ".common-agents/agents/code-review-governor/templates/report-template.md",
+    ".common-agents/agents/code-review-governor/config/upload-to-pr.md",
+    ".common-agents/agents/code-review-governor/guidelines/guidelines.md",
+    ".common-agents/agents/code-review-governor/guidelines/nodejs/guidelines.md",
+    ".common-agents/agents/code-review-governor/guidelines/python/guidelines.md"
+  ],
+  "installFileName": "code-review-governor.local.agent.md",
+  "gitIgnoreEntries": [
+    ".github/agents/code-review-governor.local.agent.md",
+    ".env.review"
+  ],
+  "legacyPathsToRemove": [
+    ".github/review",
+    ".github/guidelines",
+    ".github/prompts/run-code-review.prompt.md",
+    ".github/agents/code-review-governor.agent.md"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "code-fix-implementer",
+  "name": "Code Fix Implementer",
+  "version": "1.0.0",
+  "description": "Implements only approved finding IDs from report markdown.",
+  "entryAgentFile": ".common-agents/agents/code-fix-implementer/agent/code-fix-implementer.agent.md",
+  "mergeFiles": [
+    ".common-agents/agents/code-fix-implementer/config/fix-config.md",
+    ".common-agents/agents/code-fix-implementer/config/approval-policy.md",
+    ".common-agents/agents/code-fix-implementer/config/env-mapping.md",
+    ".common-agents/agents/code-fix-implementer/templates/fix-summary-template.md",
+    ".common-agents/agents/code-fix-implementer/guidelines/guidelines.md",
+    ".common-agents/agents/code-fix-implementer/guidelines/nodejs/guidelines.md",
+    ".common-agents/agents/code-fix-implementer/guidelines/python/guidelines.md"
+  ],
+  "installFileName": "code-fix-implementer.local.agent.md",
+  "gitIgnoreEntries": [
+    ".github/agents/code-fix-implementer.local.agent.md",
+    ".env.fix"
+  ],
+  "legacyPathsToRemove": [
+    ".github/fix",
+    ".github/prompts/run-approved-fixes.prompt.md",
+    ".github/agents/code-fix-implementer.agent.md"
+  ]
+}
