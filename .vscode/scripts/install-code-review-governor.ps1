@@ -25,3 +25,4 @@ if (-not (Test-Path -LiteralPath $newInstaller)) {
 
 & $newInstaller @PSBoundParameters
 exit $LASTEXITCODE
+

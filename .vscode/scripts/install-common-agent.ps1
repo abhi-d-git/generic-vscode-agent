@@ -236,3 +236,4 @@ $userAgentPath = Join-Path $userAgentDir $installFileName
 Set-Content -Path $userAgentPath -Value $agentBody -Encoding utf8
 
 Write-Output "Installed user-scope single-file agent '$AgentId' at: $userAgentPath"
+
