@@ -1,10 +1,13 @@
 {
   "id": "code-fix-implementer",
   "name": "Code Fix Implementer",
-  "version": "1.0.0",
-  "description": "Implements only approved finding IDs from report markdown.",
+  "version": "1.2.0",
+  "description": "Implements only approved finding IDs from report markdown. Includes generic language registry and repo override contract.",
   "entryAgentFile": ".common-agents/agents/code-fix-implementer/agent/code-fix-implementer.agent.md",
   "mergeFiles": [
+    ".common-agents/shared/repo-contract/repo-overrides.md",
+    ".common-agents/shared/languages/language-registry.md",
+    ".common-agents/shared/schemas/fix-plan.schema.md",
     ".common-agents/agents/code-fix-implementer/config/fix-config.md",
     ".common-agents/agents/code-fix-implementer/config/approval-policy.md",
     ".common-agents/agents/code-fix-implementer/config/env-mapping.md",

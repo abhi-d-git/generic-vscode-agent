@@ -12,7 +12,9 @@ param(
 
     [switch]$AddGitIgnore,
 
-    [switch]$RemoveLegacyReviewFiles
+    [switch]$RemoveLegacyReviewFiles,
+
+    [switch]$InstallSampleAgentConfig
 )
 
 Set-StrictMode -Version Latest
@@ -97,6 +99,29 @@ function Build-BundledAgentContent {
     return $builder.ToString()
 }
 
+
+function Copy-SampleAgentConfig {
+    param(
+        [Parameter(Mandatory = $true)][string]$CommonRepoPath,
+        [Parameter(Mandatory = $true)][string]$WorkspacePath
+    )
+
+    $sampleRoot = Join-Path $CommonRepoPath '.common-agents/samples/agent-config/.github/agent-config'
+    if (-not (Test-Path -LiteralPath $sampleRoot)) {
+        throw "Sample agent-config folder not found: $sampleRoot"
+    }
+
+    $targetRoot = Join-Path $WorkspacePath '.github/agent-config'
+    Ensure-Directory -Path $targetRoot
+
+    Get-ChildItem -Path $sampleRoot -File | ForEach-Object {
+        $targetFile = Join-Path $targetRoot $_.Name
+        if (-not (Test-Path -LiteralPath $targetFile)) {
+            Copy-Item -Path $_.FullName -Destination $targetFile
+        }
+    }
+}
+
 function Add-GitIgnoreEntries {
     param(
         [Parameter(Mandatory = $true)][string]$RepoPath,
@@ -169,6 +194,10 @@ if ($Scope -eq 'workspace') {
         Add-GitIgnoreEntries -RepoPath $WorkspacePath -Entries $manifest.gitIgnoreEntries
     }
 
+    if ($InstallSampleAgentConfig) {
+        Copy-SampleAgentConfig -CommonRepoPath $CommonAgentsRepoPath -WorkspacePath $WorkspacePath
+    }
+
     if ($RemoveLegacyReviewFiles) {
         $pathsToRemove = @($manifest.legacyPathsToRemove)
 
@@ -183,6 +212,9 @@ if ($Scope -eq 'workspace') {
     Write-Output "Installed local single-file agent '$AgentId' at: $agentPath"
     if ($AddGitIgnore) {
         Write-Output 'Updated .gitignore with local agent paths.'
+    }
+    if ($InstallSampleAgentConfig) {
+        Write-Output 'Installed sample repo override files under .github/agent-config. Customize them for this repository.'
     }
     exit 0
 }

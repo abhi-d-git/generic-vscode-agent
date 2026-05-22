@@ -17,6 +17,7 @@ Inputs:
 - MODE
 
 Workflow:
+0. Load repo-local `.github/agent-config/**` files first; if absent, use bundled defaults and Language Registry for validation command discovery.
 1. Resolve inputs using args, then env variables, then user confirmation.
 2. Parse report findings by ID.
 3. Implement only approved IDs.

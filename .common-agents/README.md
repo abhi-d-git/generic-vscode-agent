@@ -24,9 +24,38 @@ Each agent folder should contain its own:
 - guidelines/ (generic and language-specific guidance)
 - docs/ (optional README)
 
+Shared cross-agent assets live under:
+- shared/languages/ (language detection and command discovery registry)
+- shared/repo-contract/ (repository-local override contract)
+- shared/schemas/ (machine-readable output contracts for future automation/MCP integration)
+
 ## Available Agents
 - code-review-governor
 - code-fix-implementer
+
+## Generic Repository Override Model
+
+Teams can customize behavior per repository without changing the common catalog by adding files under `.github/agent-config/` in the service repo. Recommended files:
+
+```text
+.github/agent-config/
+  agent-config.md
+  agent-config.json
+  languages.md
+  review-guidelines.md
+  fix-guidelines.md
+  architecture.md
+  testing.md
+  security.md
+```
+
+Installed agents use this precedence:
+1. User instruction in the current chat
+2. Repository-local `.github/agent-config/**` files
+3. Backward-compatible `.github/review/**` and `.github/guidelines/**` files
+4. Bundled defaults from `.common-agents/**`
+
+This makes the same agent usable across TypeScript, Python, Java, C#, Go, Rust, Ruby, PHP, Kotlin, and mixed-language repositories.
 
 ## Agent Documentation
 - Code Review Governor: .common-agents/agents/code-review-governor/docs/README.md
@@ -165,3 +194,19 @@ Note: User-scope install does not update any workspace `.gitignore`. The agent i
 - Installed runtime artifacts in target repo: `.github/agents/*.local.agent.md`
 
 Only runtime local agent files should exist in a target workspace under `.github/agents`.
+
+## Repository override samples
+
+Sample repository-local override files are available at:
+
+```text
+.common-agents/samples/agent-config/.github/agent-config/
+```
+
+Install them into a target repository with:
+
+```powershell
+.vscode/scripts/install-common-agent.ps1 -AgentId code-review-governor -Scope workspace -AddGitIgnore -InstallSampleAgentConfig
+```
+
+The normal workspace install still creates a single bundled Copilot agent file under `.github/agents/`. The `.github/agent-config/**` files are optional repo-local overrides and are installed only when `-InstallSampleAgentConfig` is used or when a team creates them manually.

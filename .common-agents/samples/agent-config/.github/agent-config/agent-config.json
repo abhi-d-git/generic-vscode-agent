@@ -1,0 +1,46 @@
+{
+  "projectType": "service | library | monorepo | ui | api | batch | cli | unknown",
+  "primaryLanguages": ["typescript"],
+  "baseBranch": "main",
+  "review": {
+    "defaultMode": "REVIEW_ONLY",
+    "reviewOnlyGitDiff": true,
+    "ignoreInstallerChanges": true,
+    "excludedPaths": [
+      ".github/agents/**",
+      ".github/agent-config/**",
+      ".vscode/**",
+      ".gitignore"
+    ],
+    "mode": "git-diff-first",
+    "severityPolicy": "must-fix-blocks-merge",
+    "focusAreas": [
+      "correctness",
+      "security",
+      "tests",
+      "architecture",
+      "performance"
+    ],
+    "ignorePaths": [
+      ".github/agents/**",
+      ".github/agent-config/**",
+      ".vscode/**",
+      ".gitignore"
+    ]
+  },
+  "fix": {
+    "requireExplicitApproval": true,
+    "minimalDiffOnly": true
+  },
+  "validation": {
+    "lintCommands": ["npm run lint"],
+    "testCommands": ["npm test"],
+    "buildCommands": ["npm run build"]
+  },
+  "ownership": {
+    "paths": [
+      { "pattern": "src/api/**", "owner": "api-team" },
+      { "pattern": "src/ui/**", "owner": "ui-team" }
+    ]
+  }
+}
