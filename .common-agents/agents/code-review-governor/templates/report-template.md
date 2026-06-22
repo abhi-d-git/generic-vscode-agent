@@ -65,6 +65,35 @@ No files were modified by this review.
 - Coverage assessment:
 - Gaps:
 
+## Unit Test Coverage Review
+
+| Severity | Source File | Missing Test Scenario |
+| -------- | ----------- | --------------------- |
+
+## Security & Vulnerability Findings
+
+### Code Security Findings
+
+| ID    | Severity | File    | Issue                       | Risk                     | Recommended Remediation                                |
+| ----- | -------- | ------- | --------------------------- | ------------------------ | ------------------------------------------------------ |
+| SEC-1 | MUST_FIX | src/... | Missing authorization check | Unauthorized access risk | Add authorization validation before processing request |
+
+### Dependency / CVE Findings
+
+| ID     | Severity | Package      | Current Version | Required/Safe Version | CVE ID        | Risk                                   | Recommended Action                          |
+| ------ | -------- | ------------ | --------------- | --------------------- | ------------- | -------------------------------------- | ------------------------------------------- |
+| VULN-1 | MUST_FIX | package-name | 1.0.0           | 1.0.5+                | CVE-XXXX-YYYY | Known vulnerability in current version | Upgrade dependency and run regression tests |
+
+### IMPORTANT NOTE
+
+Only report CVE ID, current version, and required/safe version when this information is available from dependency files, lock files, scanner output, or user-provided vulnerability reports.
+
+Do not invent CVE IDs or safe versions.
+
+If exact CVE details are not available, report it as a potential dependency risk and recommend running the appropriate scanner.
+
+If no findings exist, write: No security findings identified.
+
 ## Checklist Coverage
 
 - Exception handling:

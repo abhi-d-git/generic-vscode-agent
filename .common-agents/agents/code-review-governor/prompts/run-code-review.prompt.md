@@ -22,6 +22,58 @@ Do not switch into implementation mode.
 
 Your output must be review findings only.
 
+## Token Usage Optimization Rules
+
+Use minimal context required for the review.
+
+Default behavior:
+
+- Review only meaningful git diff changes.
+- Prefer changed hunks over full files.
+- Do not scan the full workspace unless user explicitly asks.
+- Load generic guidelines first.
+- Load language-specific guidelines only for languages detected in the diff.
+- Load repo-specific override files only when relevant.
+- Avoid repeating large guideline content in the final response.
+- Summarize findings instead of dumping full context.
+
+If the diff is large:
+
+1. Group files by language/module.
+2. Review high-risk files first.
+3. Mention that review is scoped.
+4. Ask user whether to continue deeper review.
+
+## Unit Test Coverage Review
+
+For every meaningful source-code change, evaluate test impact.
+
+Check whether the change:
+
+- adds or changes business logic
+- changes validation rules
+- modifies error handling
+- changes API request/response behavior
+- adds conditional branches
+- changes data transformation
+- changes persistence logic
+- changes security or authorization behavior
+
+If test coverage is missing, report it as:
+
+Severity:
+
+- MUST_FIX when behavior changes without tests
+- SHOULD_FIX when existing tests need enhancement
+- INFO when tests are not required
+
+The finding should include:
+
+- changed behavior
+- missing test scenario
+- suggested test location
+- recommended test type
+
 ## No Diff Handling
 
 If git diff contains no meaningful source-code changes after exclusions, stop the review and say:
@@ -42,6 +94,54 @@ Inputs to parse from user argument if present:
 - Feature branch
 - Language
 - Upload flag
+
+## Security and Vulnerability Review
+
+During code review, check changed code for:
+
+- hardcoded secrets, tokens, passwords, keys
+- unsafe input validation
+- SQL/NoSQL injection risks
+- command injection risks
+- path traversal risks
+- insecure file handling
+- missing authorization checks
+- sensitive data exposure in logs/errors
+- insecure HTTP calls
+- unsafe deserialization
+- weak cryptography
+- dependency or package misuse
+
+Report security issues as:
+
+- MUST_FIX for exploitable or high-risk issues
+- SHOULD_FIX for risky patterns
+- INFO for hardening suggestions
+
+Do not apply fixes directly. Provide risk, impact, and recommended remediation approach.
+
+## Vulnerability Review Rules
+
+Check changed dependency files and security-sensitive code.
+
+For dependency changes:
+
+- Inspect package/version changes.
+- If CVE details are present in lock files, scanner output, or user-provided reports, include:
+  - CVE ID
+  - package name
+  - current version
+  - required/safe version
+  - recommended action
+- Do not invent CVE IDs.
+- Do not invent safe versions.
+- If vulnerability data is unavailable, recommend running the relevant scanner.
+
+For code changes:
+
+- Identify security risks even when no CVE exists.
+- Use SEC-\* IDs for code security findings.
+- Use VULN-\* IDs for dependency/CVE findings.
 
 Workflow:
 
